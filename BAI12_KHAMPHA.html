@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khám Phá Robot STEM - Sàn Diễn Đa Sắc Siêu Nét</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@600;700;800;900&display=swap');
+
+        :root {
+            --neon-cyan: #00F0FF;
+            --neon-orange: #FF7A00;
+            --neon-amber: #FFB800;
+            --neon-emerald: #10B981;
+            --neon-blue: #0284C7;
+            --bg-deep: #0C4A6E;
+        }
+
+        /* Nền Xanh Hoàng Gia - Sapphire rực rỡ, không bị tối đen */
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background: radial-gradient(circle at 30% 20%, #1D4ED8 0%, #0369A1 45%, #075985 80%, #0C4A6E 100%);
+            color: #FFFFFF;
+            min-height: 100vh;
+        }
+
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Sàn diễn Blueprint toạ độ tươi sáng, màu xanh Cyan & Cobalt bừng sáng - Không u tối */
+        .blueprint-arena {
+            background-color: #0369A1;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.28) 1.5px, transparent 1.5px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.28) 1.5px, transparent 1.5px),
+                linear-gradient(rgba(0, 240, 255, 0.18) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 255, 0.18) 1px, transparent 1px);
+            background-size: 60px 60px, 60px 60px, 12px 12px, 12px 12px;
+            background-position: center center;
+            box-shadow: inset 0 0 80px rgba(0, 240, 255, 0.25), 0 20px 40px -10px rgba(12, 74, 110, 0.6);
+        }
+
+        /* Thẻ kính công nghệ màu Xanh Luminous tươi tắn (Không bị xám đen) */
+        .card-tech-cobalt {
+            background: linear-gradient(145deg, rgba(30, 64, 175, 0.72) 0%, rgba(2, 132, 199, 0.8) 100%);
+            border: 2px solid rgba(186, 230, 253, 0.55);
+            box-shadow: 0 16px 36px -6px rgba(3, 105, 161, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(16px);
+        }
+
+        .card-inner-pill {
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.65) 0%, rgba(3, 105, 161, 0.75) 100%);
+            border: 1.5px solid rgba(125, 211, 252, 0.45);
+        }
+
+        /* Nút bấm 3D phong cách thể thao công nghệ */
+        .btn-3d-orange {
+            background: linear-gradient(180deg, #FF9900 0%, #EA580C 100%);
+            border: 2px solid #FED7AA;
+            box-shadow: 0 6px 0 #9A3412, 0 12px 24px rgba(234, 88, 12, 0.45);
+            transition: all 0.1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-3d-orange:hover:not(:disabled) {
+            filter: brightness(1.08);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 0 #9A3412, 0 16px 28px rgba(234, 88, 12, 0.5);
+        }
+        .btn-3d-orange:active:not(:disabled) {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #9A3412, 0 6px 12px rgba(234, 88, 12, 0.35);
+        }
+
+        .btn-3d-cyan {
+            background: linear-gradient(180deg, #00D8F6 0%, #0284C7 100%);
+            border: 2px solid #BAE6FD;
+            box-shadow: 0 5px 0 #0369A1, 0 10px 20px rgba(2, 132, 199, 0.4);
+            transition: all 0.1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-3d-cyan:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #0369A1, 0 4px 10px rgba(2, 132, 199, 0.3);
+        }
+
+        .btn-3d-emerald {
+            background: linear-gradient(180deg, #10B981 0%, #047857 100%);
+            border: 2px solid #A7F3D0;
+            box-shadow: 0 5px 0 #064E3B, 0 10px 20px rgba(16, 185, 129, 0.4);
+            transition: all 0.1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-3d-emerald:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #064E3B, 0 4px 10px rgba(16, 185, 129, 0.3);
+        }
+
+        /* Nút lựa chọn góc quay */
+        .angle-choice-btn {
+            transition: all 0.18s ease;
+            background: rgba(30, 58, 138, 0.7);
+            border: 2px solid rgba(125, 211, 252, 0.45);
+            color: #E0F2FE;
+        }
+        .angle-choice-btn.active {
+            background: linear-gradient(180deg, #FF9900 0%, #EA580C 100%) !important;
+            border-color: #FED7AA !important;
+            color: #FFFFFF !important;
+            box-shadow: 0 0 18px rgba(249, 115, 22, 0.6) !important;
+            transform: scale(1.03);
+        }
+
+        @keyframes radar-sweep {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .radar-sweep-anim {
+            animation: radar-sweep 4s linear infinite;
+        }
+
+        /* Tùy chỉnh thanh cuộn cao cấp */
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: #041021; }
+        ::-webkit-scrollbar-thumb { background: #0284C7; border-radius: 6px; }
+        ::-webkit-scrollbar-thumb:hover { background: #00F0FF; }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen select-none">
+
+    <!-- Header: Tông xanh hoàng gia tươi sáng, không dùng màu đen -->
+    <header class="w-full bg-blue-950/85 backdrop-blur-xl border-b-2 border-cyan-300/50 px-5 py-3.5 sticky top-0 z-40 shadow-xl shadow-blue-950/40 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+            <div class="relative">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-400 via-orange-500 to-cyan-300 p-0.5 flex items-center justify-center shadow-lg shadow-orange-500/30">
+                    <div class="w-full h-full bg-blue-900 rounded-[14px] flex items-center justify-center text-2xl">
+                        🤖
+                    </div>
+                </div>
+                <span class="absolute -bottom-1 -right-1 w-4 h-4 bg-emerald-400 border-2 border-blue-950 rounded-full animate-ping"></span>
+                <span class="absolute -bottom-1 -right-1 w-4 h-4 bg-emerald-400 border-2 border-blue-950 rounded-full"></span>
+            </div>
+            <div>
+                <div class="flex items-center gap-2">
+                    <span class="px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider bg-cyan-400 text-blue-950 rounded-full shadow-sm">TIN HỌC 8 • HOẠT ĐỘNG 1</span>
+                    <span class="text-xs font-black text-amber-300 bg-amber-900/60 px-2.5 py-0.5 rounded-full border border-amber-400/50">KHÁM PHÁ THUẬT TOÁN</span>
+                </div>
+                <h1 class="text-base sm:text-lg font-black tracking-tight uppercase flex items-center gap-1.5 mt-0.5">
+                    <span class="text-white">ĐIỀU KHIỂN ROBOT STEM</span>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-orange-300 to-cyan-200">VẼ TAM GIÁC ĐỀU</span>
+                </h1>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+            <button id="btn-sound" onclick="toggleAudio()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-800/80 hover:bg-sky-700/80 text-xs font-black text-cyan-200 border border-cyan-300/60 transition shadow-md shadow-sky-950/40">
+                <span id="sound-icon">🔊</span> <span id="sound-label" class="hidden sm:inline">ÂM THANH: BẬT</span>
+            </button>
+
+            <button onclick="resetCanvas()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-900/80 hover:bg-blue-800 text-cyan-100 text-xs font-bold border border-cyan-400/50 transition shadow-md">
+                <span>🧹</span> <span class="hidden sm:inline">XOÁ NÉT VẼ</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="max-w-7xl w-full mx-auto p-4 sm:p-5 flex-grow flex flex-col justify-center">
+        
+        <div class="flex flex-col lg:flex-row gap-5 items-stretch">
+            
+            <!-- CỘT TRÁI: BẢNG THÔNG SỐ ĐIỀU KHIỂN MÀU XANH COBALT ÁNH KIM -->
+            <div class="w-full lg:w-[370px] flex flex-col justify-between card-tech-cobalt p-5 rounded-3xl relative overflow-hidden">
+                
+                <!-- Hiệu ứng ánh sáng nền trang trí -->
+                <div class="absolute -top-16 -left-16 w-36 h-36 bg-cyan-500/20 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-16 -right-16 w-36 h-36 bg-amber-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="space-y-4 relative z-10">
+                    
+                    <!-- Khối Tiêu đề Nhiệm vụ Trọng tâm -->
+                    <div class="flex items-center gap-3 border-b-2 border-cyan-500/20 pb-3">
+                        <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-amber-500 to-orange-500 border border-amber-300 flex items-center justify-center text-xl text-white shadow-md shadow-orange-600/40">
+                            🎯
+                        </div>
+                        <div>
+                            <h2 class="text-xs font-black uppercase tracking-wider text-amber-300">Nhiệm vụ trọng tâm</h2>
+                            <p class="text-xs text-cyan-100 font-bold mt-0.5 leading-tight">
+                                Tìm bộ thông số để Robot vẽ khép kín <span class="text-amber-400 font-black uppercase underline decoration-2">Tam giác đều</span>.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Ô 1: Số lần lặp lại (Màu sắc nổi bật) -->
+                    <div class="card-inner-pill p-3.5 rounded-2xl">
+                        <label class="block text-xs font-black text-cyan-100 mb-2 flex items-center justify-between">
+                            <span class="flex items-center gap-2">
+                                <span class="w-5 h-5 rounded-full bg-cyan-300 text-blue-950 text-[11px] flex items-center justify-center font-black">1</span>
+                                <span>Số lần lặp lại:</span>
+                            </span>
+                            <span class="text-[11px] font-mono font-bold text-amber-300 bg-amber-900/60 px-2 py-0.5 rounded-lg border border-amber-400/50">Số cạnh hình</span>
+                        </label>
+                        <div class="flex items-center gap-2.5">
+                            <button type="button" onclick="adjustLoop(-1)" class="w-11 h-11 rounded-xl bg-blue-900/80 border-2 border-cyan-400/60 text-cyan-200 font-black text-2xl hover:bg-cyan-700/50 active:scale-95 transition shadow-sm flex items-center justify-center">-</button>
+                            <input type="number" id="s1-loop" value="3" min="1" max="10" 
+                                   class="flex-1 bg-blue-950 border-2 border-cyan-300 rounded-xl px-3 py-2 text-center text-3xl font-mono font-black text-amber-300 focus:outline-none focus:ring-2 focus:ring-cyan-200 shadow-inner">
+                            <button type="button" onclick="adjustLoop(1)" class="w-11 h-11 rounded-xl bg-blue-900/80 border-2 border-cyan-400/60 text-cyan-200 font-black text-2xl hover:bg-cyan-700/50 active:scale-95 transition shadow-sm flex items-center justify-center">+</button>
+                        </div>
+                        <div class="mt-2 flex items-center justify-between text-[11px] text-cyan-200 font-semibold px-1">
+                            <span>Gợi ý hình học:</span>
+                            <span class="font-mono font-black text-amber-300">Tam giác = 3 cạnh</span>
+                        </div>
+                    </div>
+
+                    <!-- Ô 2: Góc quay (Học sinh tự điền) -->
+                    <div class="card-inner-pill p-3.5 rounded-2xl">
+                        <label class="block text-xs font-black text-cyan-100 mb-2 flex items-center justify-between">
+                            <span class="flex items-center gap-2">
+                                <span class="w-5 h-5 rounded-full bg-cyan-300 text-blue-950 text-[11px] flex items-center justify-center font-black">2</span>
+                                <span>Góc quay (độ):</span>
+                            </span>
+                            <span class="text-[11px] font-bold text-amber-300 bg-amber-900/60 px-2.5 py-0.5 rounded-lg border border-amber-400/50">Học sinh tự điền</span>
+                        </label>
+                        <div class="relative flex items-center">
+                            <input type="number" id="s1-angle" placeholder="Nhập số độ (VD: 120)" min="1" max="360"
+                                   class="w-full bg-blue-950 border-2 border-amber-400 rounded-xl px-4 py-2.5 text-center text-2xl font-mono font-black text-amber-300 placeholder:text-blue-300/50 placeholder:text-sm focus:outline-none focus:ring-2 focus:ring-amber-300 shadow-inner">
+                            <span class="absolute right-3.5 font-mono font-black text-xl text-amber-400">°</span>
+                        </div>
+                        <div class="mt-2 text-[11px] text-cyan-200 font-semibold px-1 text-center">
+                            Em hãy tự gõ số góc muốn Robot quay (ví dụ: <span class="text-amber-300 font-bold">120</span>)
+                        </div>
+                    </div>
+
+                    <!-- Ô 3: Hướng rẽ của Robot -->
+                    <div class="card-inner-pill p-3.5 rounded-2xl">
+                        <label class="block text-xs font-black text-cyan-100 mb-2 flex items-center gap-2">
+                            <span class="w-5 h-5 rounded-full bg-cyan-300 text-blue-950 text-[11px] flex items-center justify-center font-black">3</span>
+                            <span>Hướng rẽ của Robot:</span>
+                        </label>
+                        <div class="grid grid-cols-2 gap-2 text-xs">
+                            <label class="flex items-center gap-2 p-2.5 rounded-xl bg-blue-950/70 border-2 border-cyan-300/60 cursor-pointer hover:bg-blue-900/60 shadow-sm transition">
+                                <input type="radio" name="s1-dir" value="left" checked class="accent-cyan-400 w-4 h-4">
+                                <span class="font-black text-cyan-200">Quay Trái ↺</span>
+                            </label>
+                            <label class="flex items-center gap-2 p-2.5 rounded-xl bg-blue-950/70 border-2 border-blue-700 cursor-pointer hover:bg-blue-900/60 shadow-sm transition">
+                                <input type="radio" name="s1-dir" value="right" class="accent-amber-400 w-4 h-4">
+                                <span class="font-black text-amber-300">Quay Phải ↻</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Tốc độ mô phỏng -->
+                    <div class="flex items-center justify-between bg-blue-950/80 px-3.5 py-2.5 rounded-xl border border-cyan-400/40 text-xs">
+                        <span class="font-bold text-cyan-200 flex items-center gap-1.5">
+                            <span>⚡ Tốc độ:</span>
+                        </span>
+                        <div class="flex items-center gap-1">
+                            <button onclick="setSimSpeed(0.035, this)" class="speed-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-blue-900 text-cyan-200 hover:bg-blue-800">Chậm</button>
+                            <button onclick="setSimSpeed(0.065, this)" class="speed-btn px-2.5 py-1 rounded-lg text-[11px] font-black bg-cyan-400 text-blue-950 shadow-sm">Chuẩn</button>
+                            <button onclick="setSimSpeed(0.12, this)" class="speed-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-blue-900 text-cyan-200 hover:bg-blue-800">Nhanh</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nút chạy thử nghiệm 3D lớn rực rỡ -->
+                <div class="pt-4 mt-2">
+                    <button id="btn-s1-test" onclick="runSimulation()" class="w-full btn-3d-orange py-4 px-4 rounded-2xl text-slate-950 text-sm font-black uppercase tracking-wider flex items-center justify-center gap-2.5">
+                        <span class="text-xl">🚀</span> BẮT ĐẦU CHẠY THỬ NGHIỆM
+                    </button>
+                </div>
+            </div>
+
+            <!-- CỘT PHẢI: SÀN DIỄN BLUEPRINT CÔNG NGHỆ CAO KHỔ RỘNG -->
+            <div class="flex-1 flex flex-col relative min-h-[530px]">
+                
+                <!-- Thanh tiêu đề Sàn diễn -->
+                <div class="flex flex-wrap items-center justify-between pb-3 text-xs font-bold gap-2">
+                    <div class="flex items-center gap-2.5">
+                        <div class="relative w-4 h-4 flex items-center justify-center">
+                            <span class="w-3 h-3 rounded-full bg-cyan-400"></span>
+                            <span class="absolute inset-0 rounded-full border-2 border-cyan-300 animate-ping"></span>
+                        </div>
+                        <span class="uppercase font-black text-sm tracking-wider text-cyan-200 flex items-center gap-2">
+                            <span>SÀN DIỄN BLUEPRINT ROBOT STEM</span>
+                            <span class="text-[11px] bg-cyan-950 text-cyan-300 border border-cyan-400/40 px-2 py-0.5 rounded-md font-mono">MÔ PHỎNG TỌA ĐỘ</span>
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="bg-amber-950/80 text-amber-300 border border-amber-500/50 px-3 py-1 rounded-full text-xs font-mono font-black shadow-sm">
+                            CẠNH VẼ: 220 BƯỚC
+                        </span>
+                        <button onclick="toggleVisualGuide()" id="btn-guide" class="text-xs font-bold text-cyan-200 bg-slate-900/80 hover:bg-slate-800 px-3 py-1 rounded-xl border border-cyan-400/40 transition shadow-sm flex items-center gap-1.5">
+                            <span>📐</span> <span id="lbl-guide">Hiện góc rẽ</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Khung Sàn diễn Blueprint (Không dùng nền trắng, lưới toạ độ phát quang sắc nét) -->
+                <div class="blueprint-arena relative flex-1 rounded-3xl border-2 border-cyan-300/80 overflow-hidden flex items-center justify-center min-h-[500px]">
+                    <canvas id="main-canvas" width="860" height="580" class="w-full h-full block object-contain"></canvas>
+
+                    <!-- Realtime HUD Telemetry (Tông Xanh tươi sáng, rõ ràng khi quay phim) -->
+                    <div class="absolute top-4 left-4 bg-gradient-to-r from-blue-950/90 to-sky-950/90 backdrop-blur-md border-2 border-cyan-300/70 rounded-2xl p-3 text-xs font-mono flex items-center gap-4 text-white shadow-xl shadow-blue-950/50">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xl">📏</span>
+                            <div>
+                                <span class="text-[10px] uppercase block text-cyan-200 font-sans font-bold">Cạnh đang vẽ</span>
+                                <span id="hud-step-count" class="font-black text-amber-300 text-lg">0 / 3</span>
+                            </div>
+                        </div>
+                        <div class="h-6 w-[1.5px] bg-cyan-400/40"></div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xl">🧭</span>
+                            <div>
+                                <span class="text-[10px] uppercase block text-cyan-200 font-sans font-bold">Góc Robot</span>
+                                <span id="hud-angle-val" class="font-black text-cyan-300 text-lg">90°</span>
+                            </div>
+                        </div>
+                        <div class="h-6 w-[1.5px] bg-cyan-400/40"></div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-emerald-400 animate-pulse"></span>
+                            <span class="font-sans font-black text-emerald-300">ĐANG HẠ BÚT</span>
+                        </div>
+                    </div>
+
+                    <!-- Pedagogical Feedback Bubble (Cảnh báo sư phạm khi chọn nhầm góc) -->
+                    <div id="fb-bubble" class="absolute bottom-5 left-5 right-5 bg-gradient-to-r from-blue-950/95 via-sky-950/95 to-blue-950/95 backdrop-blur-xl rounded-2xl p-4 shadow-2xl border-2 border-amber-400 text-white hidden transform transition-all z-20">
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="flex items-start gap-3.5">
+                                <span class="text-3xl" id="fb-icon">⚠️</span>
+                                <div>
+                                    <h4 id="fb-title" class="font-black text-amber-300 text-sm md:text-base">Chưa đúng góc quay!</h4>
+                                    <p id="fb-desc" class="text-xs md:text-sm text-cyan-100 mt-1 leading-relaxed font-medium">
+                                        Góc 60° là góc TRONG của tam giác. Robot đang tiến thẳng, góc cần rẽ là GÓC NGOÀI: 180° - 60° = 120°.
+                                    </p>
+                                </div>
+                            </div>
+                            <button onclick="closeFb()" class="text-cyan-300 hover:text-white text-lg font-black px-2 py-1">✕</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Modal Thành Công: Tông màu Ngọc Lục Bảo & Xanh Sapphire Sang Trọng -->
+    <div id="modal-success" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-gradient-to-br from-slate-900 via-slate-950 to-emerald-950 border-2 border-emerald-400 rounded-3xl max-w-lg w-full p-6 text-center shadow-2xl space-y-4 text-white">
+            <div class="w-16 h-16 rounded-2xl bg-emerald-500/20 border-2 border-emerald-400 text-emerald-400 text-3xl flex items-center justify-center mx-auto shadow-inner">
+                🎉
+            </div>
+            <h3 class="text-xl font-black uppercase tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-cyan-300 to-amber-300">
+                XUẤT SẮC! ĐÃ VẼ HOÀN HẢO TAM GIÁC ĐỀU
+            </h3>
+            <p class="text-xs sm:text-sm text-cyan-100 leading-relaxed font-medium">
+                Robot STEM đã khép kín hình tam giác đều với bộ thông số điều khiển chuẩn xác:
+            </p>
+            
+            <div class="bg-slate-900/90 p-4 rounded-2xl border-2 border-cyan-500/40 text-left font-mono text-xs sm:text-sm space-y-2 text-cyan-200">
+                <div class="flex items-center justify-between">
+                    <span>🔄 <strong>Số lần lặp lại:</strong></span>
+                    <span class="font-black text-amber-400">3 lần (3 cạnh)</span>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span>📏 <strong>Chiều dài mỗi cạnh:</strong></span>
+                    <span class="font-black text-cyan-300">220 bước</span>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span>📐 <strong>Góc rẽ (góc ngoài):</strong></span>
+                    <span class="font-black text-emerald-400">120° (<span class="lbl-dir-text">trái</span>)</span>
+                </div>
+            </div>
+
+            <div class="bg-amber-950/80 p-3.5 rounded-2xl border border-amber-500/50 text-left text-xs space-y-1.5 text-amber-200">
+                <span class="font-black font-sans uppercase text-amber-400 flex items-center gap-1">
+                    <span>💡</span> CÔNG THỨC THUẬT TOÁN:
+                </span>
+                <p class="font-mono font-bold text-white pl-2">
+                    Lặp lại 3 lần: [ Di chuyển 220 bước ➔ Quay <span class="lbl-dir-text text-amber-400">trái</span> 120 độ ]
+                </p>
+            </div>
+
+            <div class="flex gap-3 pt-2">
+                <button onclick="closeModal()" class="flex-1 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs uppercase tracking-wider border border-slate-600">
+                    Đóng để thử lại
+                </button>
+                <button onclick="restartWithConfetti()" class="flex-1 btn-3d-emerald py-3 rounded-xl text-slate-950 font-black text-xs uppercase tracking-wider">
+                    🎉 Bắn Pháo Hoa Ăn Mừng
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Canvas Pháo Hoa -->
+    <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50 hidden"></canvas>
+
+    <script>
+        /* ==================== CẤU HÌNH & TRẠNG THÁI ==================== */
+        let currentAngle = 120;
+        let globalDirection = 'left';
+        let animSpeed = 0.065; // Tốc độ chuẩn
+        let isSimulating = false;
+        let isAudioEnabled = true;
+        let showVisualGuide = true;
+        let audioCtx = null;
+
+        /* ==================== BỘ TỔNG HỢP ÂM THANH (WEB AUDIO API) ==================== */
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (AudioContextClass) {
+                    audioCtx = new AudioContextClass();
+                }
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function toggleAudio() {
+            isAudioEnabled = !isAudioEnabled;
+            const soundIcon = document.getElementById('sound-icon');
+            const soundLabel = document.getElementById('sound-label');
+            if (isAudioEnabled) {
+                initAudio();
+                soundIcon.innerText = '🔊';
+                soundLabel.innerText = 'ÂM THANH: BẬT';
+                playBlip(520, 0.08);
+            } else {
+                soundIcon.innerText = '🔇';
+                soundLabel.innerText = 'ÂM THANH: TẮT';
+            }
+        }
+
+        function playTone(freq, type = 'sine', duration = 0.1, gainVal = 0.15) {
+            if (!isAudioEnabled) return;
+            try {
+                initAudio();
+                if (!audioCtx) return;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (e) {
+                // Ignore audio autoplay restrictions
+            }
+        }
+
+        function playBlip(freq = 600, dur = 0.05) {
+            playTone(freq, 'sine', dur, 0.15);
+        }
+
+        function playErrorSound() {
+            if (!isAudioEnabled) return;
+            playTone(240, 'triangle', 0.2, 0.18);
+            setTimeout(() => playTone(190, 'triangle', 0.25, 0.18), 110);
+        }
+
+        function playSuccessFanfare() {
+            if (!isAudioEnabled) return;
+            const notes = [440, 554, 659, 880];
+            notes.forEach((note, index) => {
+                setTimeout(() => playTone(note, 'sine', 0.25, 0.2), index * 110);
+            });
+        }
+
+        /* ==================== ĐIỀU KHIỂN GIAO DIỆN BẢNG ĐIỀU KHIỂN ==================== */
+        function adjustLoop(delta) {
+            if (isSimulating) return;
+            const input = document.getElementById('s1-loop');
+            let val = parseInt(input.value) || 3;
+            val = Math.max(1, Math.min(10, val + delta));
+            input.value = val;
+            playBlip(480, 0.04);
+        }
+
+        function setSimSpeed(speed, btn) {
+            animSpeed = speed;
+            document.querySelectorAll('.speed-btn').forEach(b => {
+                b.className = "speed-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-blue-900 text-cyan-200 hover:bg-blue-800";
+            });
+            btn.className = "speed-btn px-2.5 py-1 rounded-lg text-[11px] font-black bg-cyan-400 text-blue-950 shadow-sm";
+            playBlip(420, 0.03);
+        }
+
+        function toggleVisualGuide() {
+            showVisualGuide = !showVisualGuide;
+            const lbl = document.getElementById('lbl-guide');
+            lbl.innerText = showVisualGuide ? 'Ẩn góc rẽ' : 'Hiện góc rẽ';
+            initArena();
+            playBlip(460, 0.04);
+        }
+
+        /* ==================== VẼ ROBOT STEM & SÀN BLUEPRINT ĐA SẮC ==================== */
+        function drawBroadcastRobot(ctx, x, y, angleDeg, scale = 1.45) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(angleDeg * Math.PI / 180);
+            ctx.scale(scale, scale);
+
+            // Bóng đổ dạ quang dưới thân xe
+            ctx.fillStyle = 'rgba(0, 240, 255, 0.25)';
+            ctx.beginPath();
+            ctx.ellipse(0, 0, 30, 22, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Bánh xích xe hai bên (màu xám xanh kỹ thuật)
+            ctx.fillStyle = '#0F1E36';
+            ctx.beginPath();
+            ctx.roundRect(-24, -26, 48, 10, 4);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.roundRect(-24, 16, 48, 10, 4);
+            ctx.fill();
+
+            // Vạch gờ xích màu vàng hổ phách nổi bật
+            ctx.strokeStyle = '#FFB800';
+            ctx.lineWidth = 1.8;
+            for (let i = -18; i <= 18; i += 7) {
+                ctx.beginPath();
+                ctx.moveTo(i, -26); ctx.lineTo(i, -16);
+                ctx.moveTo(i, 16); ctx.lineTo(i, 26);
+                ctx.stroke();
+            }
+
+            // Thân Robot mBot phối màu Xanh Sapphire rực rỡ
+            const chassisGrad = ctx.createLinearGradient(-24, -18, 24, 18);
+            chassisGrad.addColorStop(0, '#0284C7');
+            chassisGrad.addColorStop(0.5, '#00D8F6');
+            chassisGrad.addColorStop(1, '#0284C7');
+            ctx.fillStyle = chassisGrad;
+            ctx.beginPath();
+            ctx.roundRect(-24, -18, 48, 36, 9);
+            ctx.fill();
+            ctx.strokeStyle = '#E0F2FE';
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+
+            // Viền kỹ thuật trang trí phát sáng
+            ctx.strokeStyle = '#FFFFFF';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(-14, -9); ctx.lineTo(0, -9); ctx.lineTo(7, -2);
+            ctx.moveTo(-14, 9); ctx.lineTo(0, 9); ctx.lineTo(7, 2);
+            ctx.stroke();
+
+            // Cụm mắt cảm biến siêu âm (Đen bóng sang trọng)
+            ctx.fillStyle = '#030B17';
+            ctx.beginPath();
+            ctx.roundRect(2, -12, 19, 24, 6);
+            ctx.fill();
+            ctx.strokeStyle = '#00F0FF';
+            ctx.lineWidth = 1.2;
+            ctx.stroke();
+
+            // Đôi mắt LED màu xanh ngọc sáng rực (Cyan)
+            ctx.fillStyle = '#00F0FF';
+            ctx.beginPath();
+            ctx.arc(12, -6, 3.8, 0, Math.PI * 2);
+            ctx.arc(12, 6, 3.8, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Lõi mắt phát sáng trắng
+            ctx.fillStyle = '#FFFFFF';
+            ctx.beginPath();
+            ctx.arc(12.5, -6, 1.4, 0, Math.PI * 2);
+            ctx.arc(12.5, 6, 1.4, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Mũi tên chỉ hướng vẽ (Vàng Cam Lửa nổi bật)
+            ctx.fillStyle = '#FF7A00';
+            ctx.beginPath();
+            ctx.moveTo(21, 0);
+            ctx.lineTo(32, -8);
+            ctx.lineTo(32, 8);
+            ctx.closePath();
+            ctx.fill();
+            ctx.strokeStyle = '#FFEDD5';
+            ctx.lineWidth = 1.2;
+            ctx.stroke();
+
+            // Điểm định vị ngòi bút vẽ màu ngọc bích dạ quang
+            ctx.fillStyle = '#10B981';
+            ctx.beginPath();
+            ctx.arc(-11, 0, 6, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#FFFFFF';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            ctx.restore();
+        }
+
+        function drawScene(ctx, width, height, robotX, robotY, robotAngle, path, pathColor = '#FF9900', currentArc = null) {
+            ctx.clearRect(0, 0, width, height);
+
+            // Đường toạ độ tâm mờ nhẹ phát quang
+            ctx.save();
+            ctx.strokeStyle = 'rgba(0, 240, 255, 0.2)';
+            ctx.lineWidth = 1.2;
+            ctx.setLineDash([6, 6]);
+            ctx.beginPath();
+            ctx.moveTo(width / 2, 0); ctx.lineTo(width / 2, height);
+            ctx.moveTo(0, height / 2); ctx.lineTo(width, height / 2);
+            ctx.stroke();
+            ctx.restore();
+
+            // Vẽ đường đi của Robot (Nét vẽ Cam Lửa Dạ Quang rực rỡ trên nền xanh Blueprint)
+            if (path && path.length > 1) {
+                ctx.save();
+                ctx.beginPath();
+                ctx.moveTo(path[0].x, path[0].y);
+                for (let i = 1; i < path.length; i++) {
+                    ctx.lineTo(path[i].x, path[i].y);
+                }
+                
+                // Lớp hào quang phát sáng cam lửa (Bloom effect)
+                ctx.strokeStyle = 'rgba(255, 122, 0, 0.35)';
+                ctx.lineWidth = 18;
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                ctx.stroke();
+
+                // Lớp viền vàng neon
+                ctx.strokeStyle = 'rgba(255, 184, 0, 0.7)';
+                ctx.lineWidth = 9;
+                ctx.stroke();
+
+                // Nét vẽ chính lõi sáng
+                ctx.strokeStyle = '#FFFFFF';
+                ctx.lineWidth = 4;
+                ctx.stroke();
+                ctx.restore();
+
+                // Đánh dấu đúng 3 đỉnh của tam giác: ĐỈNH A, ĐỈNH B, ĐỈNH C (Thẻ màu vàng cam rực rỡ)
+                const vertexNames = ['ĐỈNH A', 'ĐỈNH B', 'ĐỈNH C'];
+                const uniqueVertices = [];
+                path.forEach(pt => {
+                    const isDuplicate = uniqueVertices.some(v => Math.hypot(v.x - pt.x, v.y - pt.y) < 12);
+                    if (!isDuplicate && uniqueVertices.length < 3) {
+                        uniqueVertices.push({ x: pt.x, y: pt.y, name: vertexNames[uniqueVertices.length] });
+                    }
+                });
+
+                uniqueVertices.forEach((v, idx) => {
+                    ctx.save();
+                    const isStart = idx === 0;
+                    ctx.fillStyle = isStart ? '#10B981' : '#FF7A00';
+                    ctx.beginPath();
+                    ctx.arc(v.x, v.y, isStart ? 9 : 8, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.strokeStyle = '#FFFFFF';
+                    ctx.lineWidth = 2.5;
+                    ctx.stroke();
+
+                    // Thẻ nhãn tên đỉnh (Màu xanh đậm Sapphire viền sáng, không đen)
+                    ctx.fillStyle = '#072A54';
+                    ctx.beginPath();
+                    ctx.roundRect(v.x + 12, v.y - 14, 68, 26, 7);
+                    ctx.fill();
+                    ctx.strokeStyle = isStart ? '#34D399' : '#FDBA74';
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+
+                    ctx.font = '900 12px JetBrains Mono, monospace';
+                    ctx.fillStyle = isStart ? '#6EE7B7' : '#FED7AA';
+                    ctx.fillText(v.name, v.x + 16, v.y + 4);
+                    ctx.restore();
+                });
+            }
+
+            // Vẽ vòng cung hiển thị góc quay trực quan (Pedagogical Angle Arc)
+            if (showVisualGuide && currentArc) {
+                ctx.save();
+                const { x, y, startA, endA, radius, degVal } = currentArc;
+                
+                // Tia kéo dài thẳng hướng trước khi rẽ (Dạ quang xanh ngọc)
+                const radStart = startA * Math.PI / 180;
+                ctx.strokeStyle = '#38BDF8';
+                ctx.lineWidth = 2.5;
+                ctx.setLineDash([4, 4]);
+                ctx.beginPath();
+                ctx.moveTo(x, y);
+                ctx.lineTo(x + 60 * Math.cos(radStart), y + 60 * Math.sin(radStart));
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                // Cung tròn góc ngoài (Vàng Neon)
+                ctx.beginPath();
+                ctx.arc(x, y, radius, startA * Math.PI / 180, endA * Math.PI / 180, endA < startA);
+                ctx.strokeStyle = '#FFB800';
+                ctx.lineWidth = 3.5;
+                ctx.stroke();
+
+                // Thẻ hiển thị số đo góc (Màu xanh Sapphire tươi tắn)
+                ctx.fillStyle = '#0A3871';
+                ctx.beginPath();
+                ctx.roundRect(x + 24, y - 26, 78, 24, 6);
+                ctx.fill();
+                ctx.strokeStyle = '#FDE047';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                ctx.font = '900 11px JetBrains Mono, monospace';
+                ctx.fillStyle = '#FEF08A';
+                ctx.fillText(`Rẽ: ${degVal}°`, x + 30, y - 10);
+                ctx.restore();
+            }
+
+            // Vẽ Sprite Robot
+            drawBroadcastRobot(ctx, robotX, robotY, robotAngle, 1.45);
+        }
+
+        function getArenaStartPos(dir = globalDirection) {
+            const cvs = document.getElementById('main-canvas');
+            const cw = cvs.width;
+            const ch = cvs.height;
+            // Căn giữa hình vẽ tam giác 220px hoàn hảo trong khung hình
+            const offsetX = dir === 'right' ? -95 : 95;
+            const startX = cw / 2 + offsetX;
+            const startY = ch / 2 + 110;
+            return { startX, startY, cw, ch };
+        }
+
+        function initArena() {
+            const cvs = document.getElementById('main-canvas');
+            if (!cvs) return;
+            const ctx = cvs.getContext('2d');
+            const { startX, startY, cw, ch } = getArenaStartPos();
+            drawScene(ctx, cw, ch, startX, startY, -90, [{ x: startX, y: startY }]);
+            document.getElementById('hud-step-count').innerText = '0 / 3';
+            document.getElementById('hud-angle-val').innerText = '90°';
+        }
+
+        function resetCanvas() {
+            if (isSimulating) return;
+            closeFb();
+            initArena();
+            playBlip(380, 0.04);
+        }
+
+        function showFb(title, desc, isSuccess = false) {
+            const bubble = document.getElementById('fb-bubble');
+            const fbTitle = document.getElementById('fb-title');
+            const fbDesc = document.getElementById('fb-desc');
+            const fbIcon = document.getElementById('fb-icon');
+
+            if (!bubble || !fbTitle || !fbDesc) return;
+            fbTitle.innerText = title;
+            fbDesc.innerText = desc;
+            fbIcon.innerText = isSuccess ? '🎉' : '⚠️';
+            bubble.classList.remove('hidden');
+        }
+
+        function closeFb() {
+            const bubble = document.getElementById('fb-bubble');
+            if (bubble) bubble.classList.add('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('modal-success').classList.add('hidden');
+        }
+
+        function restartWithConfetti() {
+            closeModal();
+            triggerConfetti();
+            playSuccessFanfare();
+        }
+
+        /* ==================== VÒNG LẶP ĐIỀU KHIỂN CHÍNH ==================== */
+        function runSimulation() {
+            if (isSimulating) return;
+            closeFb();
+
+            const loops = parseInt(document.getElementById('s1-loop').value) || 0;
+            const angleInput = document.getElementById('s1-angle');
+            const angleVal = angleInput ? angleInput.value.trim() : '';
+
+            if (angleVal === '') {
+                showFb('Chưa điền góc quay', 'Em hãy tự gõ số đo góc quay vào ô (ví dụ: 120) rồi bấm chạy nhé!');
+                playErrorSound();
+                if (angleInput) angleInput.focus();
+                return;
+            }
+
+            const angle = parseFloat(angleVal);
+            if (isNaN(angle) || angle <= 0) {
+                showFb('Góc quay chưa hợp lệ', 'Góc quay cần là một số lớn hơn 0 độ. Em hãy nhập lại nhé!');
+                playErrorSound();
+                if (angleInput) angleInput.focus();
+                return;
+            }
+
+            currentAngle = angle;
+            const dirRadio = document.querySelector('input[name="s1-dir"]:checked');
+            const dir = dirRadio ? dirRadio.value : 'left';
+            globalDirection = dir;
+
+            // Đồng bộ text hướng quay
+            const dirLabel = dir === 'left' ? 'trái' : 'phải';
+            document.querySelectorAll('.lbl-dir-text').forEach(el => el.innerText = dirLabel);
+
+            if (loops < 1) {
+                showFb('Chưa có số lần lặp', 'Em hãy chọn số lần lặp ít nhất là 1 lần nhé!');
+                return;
+            }
+
+            const cvs = document.getElementById('main-canvas');
+            const ctx = cvs.getContext('2d');
+            const { startX, startY, cw, ch } = getArenaStartPos(dir);
+
+            const btnTest = document.getElementById('btn-s1-test');
+            btnTest.disabled = true;
+            btnTest.classList.add('opacity-50', 'cursor-not-allowed');
+            isSimulating = true;
+
+            const stepDist = 220;
+            let currentX = startX;
+            let currentY = startY;
+            let currentA = -90;
+            let path = [{ x: currentX, y: currentY }];
+
+            // Tạo danh sách lệnh di chuyển và rẽ
+            const commands = [];
+            for (let i = 0; i < loops; i++) {
+                commands.push({ type: 'MOVE', dist: stepDist, iter: i + 1 });
+                commands.push({ type: 'TURN', deg: dir === 'right' ? angle : -angle, iter: i + 1, degAbs: angle });
+            }
+
+            let cmdIdx = 0;
+            let progress = 0;
+            let arcData = null;
+
+            function animFrame() {
+                if (cmdIdx >= commands.length) {
+                    isSimulating = false;
+                    btnTest.disabled = false;
+                    btnTest.classList.remove('opacity-50', 'cursor-not-allowed');
+
+                    // Đánh giá kết quả sư phạm
+                    if (loops === 3 && angle === 120) {
+                        playSuccessFanfare();
+                        triggerConfetti();
+                        setTimeout(() => {
+                            document.getElementById('modal-success').classList.remove('hidden');
+                        }, 400);
+                    } else {
+                        playErrorSound();
+                        if (angle === 60 && loops === 3) {
+                            showFb(
+                                'Góc trong vs Góc ngoài!',
+                                'Góc 60° là góc TRONG của tam giác đều. Robot đang tiến thẳng nên cần rẽ theo GÓC NGOÀI: 180° - 60° = 120°. Em thử lại nhé!'
+                            );
+                        } else if (angle === 30) {
+                            showFb(
+                                'Góc rẽ 30° quá nhỏ!',
+                                'Góc 30° là góc nhọn nhỏ, Robot chỉ mới rẽ nhẹ một góc nhỏ nên không thể tạo ra 3 cạnh khép kín của tam giác đều.'
+                            );
+                        } else if (angle === 90) {
+                            showFb(
+                                'Góc vuông 90°!',
+                                'Góc 90° là góc quay để vẽ hình vuông (cần lặp 4 lần), còn tam giác đều cần góc rẽ ngoài lớn hơn: 120°.'
+                            );
+                        } else if (angle === 150) {
+                            showFb(
+                                'Góc tù 150°!',
+                                'Góc rẽ 150° khiến Robot bẻ cua rất gắt, đường đi sẽ bị cắt chéo nhọn chứ chưa thành tam giác đều.'
+                            );
+                        } else if (angle === 180) {
+                            showFb(
+                                'Góc quay 180° - Quay ngược đầu!',
+                                'Góc 180° khiến Robot quay ngoắt 180 độ và đi lùi đè lên đường cũ trên một đường thẳng!'
+                            );
+                        } else if (angle === 120 && loops < 3) {
+                            showFb(
+                                'Chưa khép kín hình!',
+                                `Góc quay 120° rất chính xác! Nhưng tam giác đều có 3 cạnh, Robot mới lặp ${loops} lần nên chưa khép kín.`
+                            );
+                        } else if (angle === 120 && loops > 3) {
+                            showFb(
+                                'Lặp quá nhiều lần!',
+                                `Robot đã vẽ xong tam giác từ lần lặp thứ 3, các lần lặp tiếp theo sẽ bị vẽ đè lên. Em hãy đổi về 3 lần nhé!`
+                            );
+                        } else {
+                            showFb(
+                                'Chưa đúng tam giác đều',
+                                `Hiện tại Robot đang lặp ${loops} lần và quay ${angle}°. Hãy thử đổi sang 3 lần lặp và góc 120° xem sao!`
+                            );
+                        }
+                    }
+                    return;
+                }
+
+                const cur = commands[cmdIdx];
+                progress += animSpeed;
+                if (progress > 1) progress = 1;
+
+                if (cur.type === 'MOVE') {
+                    arcData = null;
+                    const hudStep = document.getElementById('hud-step-count');
+                    if (hudStep) hudStep.innerText = `${cur.iter} / ${loops}`;
+
+                    const rad = currentA * Math.PI / 180;
+                    const destX = currentX + (cur.dist * progress) * Math.cos(rad);
+                    const destY = currentY + (cur.dist * progress) * Math.sin(rad);
+                    drawScene(ctx, cw, ch, destX, destY, currentA, [...path, { x: destX, y: destY }], '#FF9900', null);
+
+                    if (progress >= 1) {
+                        currentX = destX;
+                        currentY = destY;
+                        path.push({ x: currentX, y: currentY });
+                        progress = 0;
+                        cmdIdx++;
+                        playBlip(460, 0.04);
+                    }
+                } else if (cur.type === 'TURN') {
+                    const tempA = currentA + (cur.deg * progress);
+                    arcData = {
+                        x: currentX,
+                        y: currentY,
+                        startA: currentA,
+                        endA: tempA,
+                        radius: 30,
+                        degVal: cur.degAbs
+                    };
+                    drawScene(ctx, cw, ch, currentX, currentY, tempA, path, '#FF9900', arcData);
+
+                    const hudAngle = document.getElementById('hud-angle-val');
+                    if (hudAngle) hudAngle.innerText = `${Math.round(Math.abs(tempA)) % 360}°`;
+
+                    if (progress >= 1) {
+                        currentA += cur.deg;
+                        progress = 0;
+                        cmdIdx++;
+                        playBlip(560, 0.04);
+                    }
+                }
+
+                requestAnimationFrame(animFrame);
+            }
+
+            requestAnimationFrame(animFrame);
+        }
+
+        /* ==================== HIỆU ỨNG PHÁO HOA ĂN MỪNG ==================== */
+        function triggerConfetti() {
+            const canvas = document.getElementById('confetti-canvas');
+            if (!canvas) return;
+            canvas.classList.remove('hidden');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const particles = [];
+            const colors = ['#00F0FF', '#10B981', '#FF7A00', '#FFB800', '#A855F7', '#38BDF8'];
+
+            for (let i = 0; i < 110; i++) {
+                particles.push({
+                    x: canvas.width / 2,
+                    y: canvas.height / 2,
+                    vx: (Math.random() - 0.5) * 18,
+                    vy: (Math.random() - 0.5) * 18 - 4,
+                    size: Math.random() * 8 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    life: 1,
+                    decay: Math.random() * 0.015 + 0.01
+                });
+            }
+
+            function renderConfetti() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                let alive = false;
+
+                particles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.22;
+                    p.life -= p.decay;
+
+                    if (p.life > 0) {
+                        alive = true;
+                        ctx.save();
+                        ctx.globalAlpha = p.life;
+                        ctx.fillStyle = p.color;
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.restore();
+                    }
+                });
+
+                if (alive) {
+                    requestAnimationFrame(renderConfetti);
+                } else {
+                    canvas.classList.add('hidden');
+                }
+            }
+
+            renderConfetti();
+        }
+
+        window.onload = function () {
+            initArena();
+            document.addEventListener('pointerdown', () => initAudio(), { once: true });
+        };
+    </script>
+</body>
+</html>
